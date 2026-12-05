@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Varans väg</title>
+  <meta name="description" content="Geografi för åk 7–9: varför företag placerar produktion där de gör, världens viktiga handelsvägar, en t-shirts och en mobils väg genom världen, konsekvenser och lösningar för hållbar handel.">
+  <!-- The revision: raise both with every change that goes live; core.js shows them on the start screen -->
+  <meta name="skolappar:version" content="1">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <meta name="theme-color" content="#24566b">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Varans väg</h1>
+      <p class="lead">Följ varorna du köper – från gruvan och bomullsfältet, genom fabriken och över haven, till butiken. Varför görs saker där de görs, och vad kostar det människor och natur?</p>
+      <div class="stations">
+        <button class="station" data-go="lok" type="button"><span class="emoji" aria-hidden="true">🏭</span><b>Var ska fabriken ligga?</b><small>råvaror, arbetskraft, transporter och kunder</small><em class="reach" id="reach-lok"></em><i id="star-lok"></i></button>
+        <button class="station" data-go="vagar" type="button"><span class="emoji" aria-hidden="true">🚢</span><b>Handelsvägarna</b><small>Suez, Panama, Nordostpassagen och Nya sidenvägen</small><em class="reach" id="reach-vagar"></em><i id="star-vagar"></i></button>
+        <button class="station" data-go="tshirt" type="button"><span class="emoji" aria-hidden="true">👕</span><b>En t-shirts väg</b><small>från bomullsfältet till butiken</small><em class="reach" id="reach-tshirt"></em><i id="star-tshirt"></i></button>
+        <button class="station" data-go="mobil" type="button"><span class="emoji" aria-hidden="true">📱</span><b>En mobils väg</b><small>från gruvan till återvinningen</small><em class="reach" id="reach-mobil"></em><i id="star-mobil"></i></button>
+        <button class="station" data-go="konsek" type="button"><span class="emoji" aria-hidden="true">⚖️</span><b>Konsekvenser</b><small>ekologiskt, ekonomiskt och socialt – plus och minus</small><em class="reach" id="reach-konsek"></em><i id="star-konsek"></i></button>
+        <button class="station" data-go="losn" type="button"><span class="emoji" aria-hidden="true">🌱</span><b>Lösningar</b><small>vad kan ett företag, ett land och du göra?</small><em class="reach" id="reach-losn"></em><i id="star-losn"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">★</span><b>Blandad utmaning</b><small>åtta uppgifter från alla stationer</small><em class="reach" id="reach-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <p class="facts">Åk 7–9, geografi – passar arbetsområdet om handel, transporter och produktion i åk 8. En station tar ungefär fem minuter.</p>
+      <details class="adult">
+        <summary>För dig som är vuxen</summary>
+        <p><b>Lgr22, geografi åk 7–9:</b></p>
+        <ul class="lgr">
+          <li><b>GE.7-9.1.3</b> ”Globala produktions- och konsumtionsmönster samt flöden av varor och tjänster.”</li>
+          <li><b>GE.7-9.1.5</b> ”Namn och läge på platser och regioner som är relevanta för studierna av geografiska förhållanden, mönster, processer och hållbarhetsfrågor.”</li>
+          <li><b>GE.7-9.2.4</b> ”Lokalt, regionalt och globalt arbete för att främja hållbar utveckling.”</li>
+        </ul>
+        <p><b>Vad appen tränar:</b> lokaliseringsfaktorer (eleven placerar ett stålverk, ett bageri, en klädfabrik, en kundtjänst, ett sågverk och ett datacenter på en karta och ser vilken faktor som väger tyngst), de fyra handelsvägarna och vad som händer när en kanal stängs, en t-shirts och en mobils handelsmönster (var råvaran finns och varför, var tillverkningen sker och varför, var kunderna finns), konsekvenser sorterade i ekologiska, ekonomiska och sociala, positiva och negativa, och lösningar för företag, länder och individer med deras målkonflikter. Varje station har sex uppgifter som klättrar från Nivå 1 (åk 7) via Nivå 2 (åk 8) och Nivå 3 (åk 9) till Kluring (fördjupning).</p>
+        <p><b>Hur den fungerar:</b> varje station börjar med en modell att utforska och en fråga där eleven gissar först. Ledtrådar finns i tre steg, ett fel svar får en förklaring av just det misstaget, och missade uppgifter kommer tillbaka som repetition. Två missar i rad ger en lättare uppgift. Stationerna slutar med ”Det här kan du nu”, och Konsekvenser och Lösningar med en fråga att prata om: ”Vad tycker du – och varför?”. Allt står i text, så appen fungerar med ljudet avstängt. Avstånd är avrundade och skrivs ”ungefär”; tiderna räknas ut i appen av avstånd och fart, och lokaliseringskartan är ett påhittat land. Tips för klassen: visa Handelsvägarna på tavlan, stäng Suezkanalen och låt klassen gissa hur många dygn längre resan blir innan ni prövar.</p>
+        <p><b>Källor:</b> Suez Canal Authority (Suezkanalen: 1869, ungefär 193 km). Panama Canal Authority (Panamakanalen: 1914, ungefär 82 km, slussarna och Gatúnsjön, begränsningarna under torkan 2023–2024; New York–San Francisco ungefär 9 500 km genom kanalen och 22 500 km runt Kap Horn). UNCTAD, Review of Maritime Transport 2024 (Asien–Europa via Suez eller runt Godahoppsudden, omvägen under Röda havet-krisen). Notteboom, Pallis och Rodrigue, Port Economics, Management and Policy (Shanghai–Rotterdam ungefär 10 600 respektive 13 800 sjömil). Nordostpassagen: avstånd Shanghai–Hamburg 7 300 respektive 10 800 sjömil, säsong och isbrytare enligt sammanställningen ”Northern Sea Route” (engelskspråkiga Wikipedia). USGS Mineral Commodity Summaries (kobolt, litium, sällsynta jordartsmetaller). WTO (största klädexporterande länder). ILO om Rana Plaza 2013 och Bangladesh-avtalet om brand- och byggnadssäkerhet. WWF (vattnet till en bomulls-t-shirt). Clean Clothes Campaign (hur en t-shirts pris fördelas). Amnesty International (barnarbete i koboltgruvor, 2016). EU:s förordning om konfliktmineraler (2017/821) och direktivet om rätt till reparation (2024). Naturvårdsverket (textilier och klimat, kommunernas textilinsamling från 2025). FN-rapporten Vår gemensamma framtid (1987). Skolverket (Lgr22). Kartorna är egenritade och förenklade.</p>
+        <p>Inga konton, ingen reklam, inga uppgifter om barn. Stjärnor, nivåer och ljudval sparas bara på enheten.</p>
+        <p class="version-in">Version 1 · uppdaterad 2026-12-05</p>
+      </details>
+      <p class="version" id="version"></p>
+    </section>
+
+    <!-- The stations: engine.js builds the inside of each (level, progress, the task and the model) -->
+    <section class="screen st" id="lok" hidden data-title="Var ska fabriken ligga?"></section>
+    <section class="screen st" id="vagar" hidden data-title="Handelsvägarna"></section>
+    <section class="screen st" id="tshirt" hidden data-title="En t-shirts väg"></section>
+    <section class="screen st" id="mobil" hidden data-title="En mobils väg"></section>
+    <section class="screen st" id="konsek" hidden data-title="Konsekvenser"></section>
+    <section class="screen st" id="losn" hidden data-title="Lösningar"></section>
+    <section class="screen st nomodel" id="quiz" hidden data-title="Blandad utmaning"></section>
+  </main>
+  <script src="core.js"></script>
+  <script src="world.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
